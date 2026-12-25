@@ -1,0 +1,7 @@
+# Ablation : concaténation simple des deux vecteurs de classe, sans poids dynamiques.
+# Même architecture que avt2_dwf_small.yaml, seul `fusion` change. Usage : python scripts/train.py model=concat_small
+defaults:
+  - avt2_dwf_small
+  - _self_
+
+fusion: concat

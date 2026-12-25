@@ -1,0 +1,39 @@
+# Hydra root config.
+# Composes data + model + training + preprocessing into a single experiment config.
+# Override on the CLI: python scripts/train.py data=fakeavceleb model.embed_dim=512
+
+defaults:
+  - _self_
+  - data: dftimit
+  - model: avt2_dwf
+  - training: default
+  - preprocessing: default
+
+# Global settings
+seed: 42
+device: cuda
+deterministic: false        # set true for fully reproducible runs (slower)
+
+# Paths (override via DATA_ROOT / OUTPUT_ROOT env vars)
+paths:
+  data_root: ${oc.env:DATA_ROOT,${hydra:runtime.cwd}/data}
+  output_root: ${oc.env:OUTPUT_ROOT,${hydra:runtime.cwd}/outputs}
+  registry: ${oc.env:RESULTS_ROOT,${hydra:runtime.cwd}/results}/registry.csv  # 1 row per evaluation (git-ignored)
+
+# Logging
+logging:
+  level: INFO
+  use_wandb: false
+  use_tensorboard: false
+  wandb_project: avt2-dwf
+  wandb_entity: null
+
+# Hydra run output directory
+hydra:
+  run:
+    dir: ${paths.output_root}/runs/${now:%Y-%m-%d_%H-%M-%S}
+  sweep:
+    dir: ${paths.output_root}/multirun/${now:%Y-%m-%d_%H-%M-%S}
+    subdir: ${hydra.job.num}
+  job:
+    chdir: false            # keep the original working dir as cwd

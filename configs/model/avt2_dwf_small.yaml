@@ -1,0 +1,43 @@
+# AVT2-DWF — config RÉDUITE pour tenir en mémoire GPU (entraînement réel).
+# La config par défaut (avt2_dwf.yaml, patch 16) => 5881 tokens visuels => OOM.
+# Ici patch 32 => (30*224/32)*(224/32) = 210*7 = 1470 tokens ; embed_dim 384 ; depth réduit.
+# Usage : python scripts/train.py model=avt2_dwf_small
+# (À affiner ensuite vers la config du papier selon la mémoire/perf disponible.)
+
+name: avt2_dwf
+fusion: dwf                 # dwf | concat | face_only | audio_only (ablations: model=concat ...)
+num_classes: 2
+
+embed_dim: 384              # ViT-Base=768 ; réduit pour la mémoire
+
+face_transformer:
+  image_size: 224           # = taille des crops stockés (ne pas changer sans re-preprocessing)
+  patch_size: 32            # 16 => 5880 tokens (OOM) ; 32 => 1470 tokens
+  n_frames: 30              # T du papier (on garde le n-frame-wise complet)
+  depth: 6                  # 12 -> 6
+  num_heads: 6              # 384/6 = 64
+  mlp_ratio: 4.0
+  qkv_bias: true
+  dropout: 0.1
+  attn_dropout: 0.0
+  pretrained: null          # ImageNet ViT-B/16 init requires the full avt2_dwf config (768/12/16), not this one
+
+audio_transformer:
+  n_mfcc: 40
+  time_steps: 300
+  patch_size: [10, 20]      # 40/10=4, 300/20=15 -> 60 tokens
+  depth: 4
+  num_heads: 6
+  mlp_ratio: 4.0
+  qkv_bias: true
+  dropout: 0.1
+  attn_dropout: 0.0
+
+dwf:
+  num_layers: 2
+  num_heads: 6
+  dropout: 0.1
+
+classifier:
+  hidden_dim: 256
+  dropout: 0.1

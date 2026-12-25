@@ -1,0 +1,32 @@
+# Preprocessing config — Section III.B of the paper.
+
+face:
+  detector: auto            # prefers s3fd (paper) if available, else mtcnn fallback
+  image_size: 224           # paper: 224 x 224
+  align: false              # landmark-based alignment not wired yet (needs landmarks)
+  margin: 0.2               # extra context around the bounding box (fraction per side)
+  min_confidence: 0.9       # drop detections below this probability
+
+audio:
+  sample_rate: 16000
+  feature: mfcc
+  n_mfcc: 40
+  window_ms: 15             # paper: 15 ms Hanning window (-> win_length 240 @ 16 kHz)
+  hop_ms: 4                 # paper: 4 ms window shift (-> hop_length 64 @ 16 kHz)
+  window_fn: hann
+  n_fft: 512
+  n_mels: 80                # NOT in paper; 80 keeps mel filters non-empty for n_fft=512 (128 doesn't), to confirm
+  fmin: 0
+  fmax: 8000
+
+video:
+  reader: auto              # auto picks the first available backend; decord has no
+                            # Apple-Silicon wheel, so this resolves to 'av' there.
+                            # explicit alternatives: decord, av (PyAV), opencv
+  max_clip_seconds: 4.0     # consistent with n_frames * fps
+
+# Fault tolerance: a failing clip is logged and skipped (listed in
+# skipped.csv); metadata.csv is written clip by clip, so a rerun after a crash skips
+# the clips already done. The parameters above are saved in preprocessing_params.json;
+# a resume after changing one of them is refused: set to false to redo every clip.
+resume: true

@@ -1,0 +1,103 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project data and outputs (never commit raw data or checkpoints)
+data/raw/
+data/processed/
+data/external/
+/data/
+outputs/
+results/
+*.ckpt
+*.pth
+*.pt
+*.onnx
+
+# Raw datasets dumped at repo root (large; anchored with / so src/avt2_dwf/data is kept)
+/VidTimit/
+/DeepfakeTIMIT/
+
+# Reference paper (copyrighted — do not redistribute, even in a private repo)
+/paper_awt2_dwf.pdf
+
+# Logs and experiment tracking
+logs/
+*.log
+wandb/
+runs/
+mlruns/
+
+# Hydra
+multirun/
+.hydra/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+
+# Linting
+.ruff_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor backups
+*.bak
+*.tmp
+
+# LaTeX
+*.aux
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

@@ -1,0 +1,35 @@
+# FakeAVCeleb dataset config — SKELETON (à confirmer contre le vrai format sur disque).
+# Particularité vs DF-TIMIT : l'AUDIO peut être truqué -> c'est là que le DWF sert vraiment.
+# Label par CATÉGORIE (pas par marqueurs simples) : seul RealVideo-RealAudio = real
+#   (voir avt2_dwf.data.preprocessing.clip_source.fakeavceleb_label).
+# Découverte : clip_source.discover_fakeavceleb (catégorie -> label). Identité : tokens `idXXXXX`
+#    du chemin et du nom de fichier, regroupés par composantes connexes (dataloaders.group_fn_for_dataset).
+#    Non vérifié sur le vrai corpus : la forme exacte des noms de fichiers n'est pas documentée
+#    publiquement (voir docs/architecture.md, « FakeAVCeleb »).
+
+name: fakeavceleb
+processed_root: ${paths.data_root}/processed/fakeavceleb
+raw_root: ${paths.data_root}/raw/fakeavceleb
+
+# Splits (mêmes ratios que le papier)
+train_split: 0.7
+val_split: 0.1
+test_split: 0.2
+balance_test: true          # test 1:1 real:fake (FakeAVCeleb est très déséquilibré ~3:97)
+group_split: true           # grouper par IDENTITÉ (anti-fuite), composantes connexes des idXXXXX
+
+# Sampling
+n_frames: 30                # T (réutilisé)
+frame_stride: 1
+max_clips: null             # cap (sous-ensemble équilibré) pour un 1er run ; null = tout
+
+# Catégories FakeAVCeleb (réf.) — label dérivé via fakeavceleb_label() :
+#   RealVideo-RealAudio = real ; FakeVideo-RealAudio / RealVideo-FakeAudio / FakeVideo-FakeAudio = fake
+# (les fake_markers/real_markers génériques ne suffisent PAS ici : les noms contiennent "real" ET "fake")
+
+# DataLoader
+batch_size: 8
+num_workers: 4
+pin_memory: true
+shuffle_train: true
+persistent_workers: true

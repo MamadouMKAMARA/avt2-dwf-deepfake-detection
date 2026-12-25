@@ -1,0 +1,7 @@
+# Ablation : audio seul (encodeur visage non construit, entrée visage ignorée).
+# Même architecture que avt2_dwf.yaml, seul `fusion` change. Usage : python scripts/train.py model=audio_only
+defaults:
+  - avt2_dwf
+  - _self_
+
+fusion: audio_only

@@ -1,0 +1,30 @@
+# DFDC dataset config (Kaggle deepfake-detection-challenge), SOUS-ENSEMBLE.
+# Labels lus depuis les metadata.json (REAL/FAKE) — pas par marqueurs de chemin
+#   (voir avt2_dwf.data.preprocessing.clip_source.discover_dfdc / dfdc_label).
+# Particularité (comme DF-TIMIT) : l'AUDIO n'est PAS truqué -> le DWF sous-pondère l'audio.
+# Usage type : éval ZÉRO-SHOT cross-dataset d'un modèle entraîné sur DF-TIMIT.
+
+name: dfdc
+processed_root: ${paths.data_root}/processed/dfdc
+raw_root: ${paths.data_root}/raw/dfdc
+
+# Splits (utiles seulement si on ENTRAÎNE sur DFDC ; pour l'éval zéro-shot, non utilisés)
+train_split: 0.7
+val_split: 0.1
+test_split: 0.2
+balance_test: true
+# ⚠️ group_split par identité = à activer plus tard (nécessite le champ "original" des
+#    metadata.json reporté au manifeste). false pour l'instant.
+group_split: false
+
+# Sampling
+n_frames: 30
+frame_stride: 1
+max_clips: null             # cap (sous-ensemble équilibré) ; ex. 2000 pour un 1er run
+
+# DataLoader
+batch_size: 8
+num_workers: 4
+pin_memory: true
+shuffle_train: true
+persistent_workers: true

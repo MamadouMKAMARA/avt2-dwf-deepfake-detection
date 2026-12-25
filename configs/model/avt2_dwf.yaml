@@ -1,0 +1,41 @@
+# AVT2-DWF model config.
+# Placeholder values; to be tuned once components are implemented and validated.
+
+name: avt2_dwf
+fusion: dwf                 # dwf | concat | face_only | audio_only (ablations: model=concat ...)
+num_classes: 2
+
+# Shared embedding dimension across both encoders (ViT-Base default)
+embed_dim: 768
+
+face_transformer:
+  image_size: 224
+  patch_size: 16
+  n_frames: 30              # T
+  depth: 12
+  num_heads: 12
+  mlp_ratio: 4.0
+  qkv_bias: true
+  dropout: 0.1
+  attn_dropout: 0.0
+  pretrained: null          # null | imagenet : init ViT blocks/patch/cls from torchvision ViT-B/16 (pos_embed kept fresh)
+
+audio_transformer:
+  n_mfcc: 40
+  time_steps: 300           # number of MFCC frames (depends on clip length & hop)
+  patch_size: [10, 20]      # (freq, time) — must divide (n_mfcc, time_steps); to confirm
+  depth: 6
+  num_heads: 8
+  mlp_ratio: 4.0
+  qkv_bias: true
+  dropout: 0.1
+  attn_dropout: 0.0
+
+dwf:
+  num_layers: 2             # paper sec. II.C: two-layer MHCA block
+  num_heads: 8
+  dropout: 0.1
+
+classifier:
+  hidden_dim: 512
+  dropout: 0.1
